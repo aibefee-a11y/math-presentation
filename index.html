@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Золотое сечение — исследовательская презентация</title>
+<style>
+:root{--bg:#fff8ee;--panel:#ffffff;--panel2:#fff0df;--gold:#e47745;--cream:#30263d;--muted:#655d6b;--line:#ead9c8;--green:#5b9b87}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--cream);font-family:Inter,Segoe UI,Arial,sans-serif}
+body{overflow:hidden}.deck{height:100dvh;width:100%;position:relative;background:radial-gradient(ellipse at 80% 10%,#27372b 0%,transparent 38%),var(--bg)}
+.slide{display:none;height:100%;width:100%;padding:5.5vh 7vw 9vh;position:absolute;inset:0;overflow:auto;animation:appear .35s ease}
+.slide.active{display:flex;flex-direction:column}.slide:after{content:"";position:fixed;right:-9vw;bottom:-22vw;width:43vw;height:43vw;border:1px solid #30263d0b;border-radius:50%;pointer-events:none}
+@keyframes appear{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.2em;font-size:clamp(10px,1vw,14px);font-weight:700;margin-bottom:18px}
+h1{font-size:clamp(42px,6.3vw,88px);line-height:.99;letter-spacing:-.045em;margin:0 0 22px;max-width:950px}
+h2{font-size:clamp(30px,4vw,54px);line-height:1.05;letter-spacing:-.035em;margin:0 0 24px}
+h3{font-size:clamp(17px,1.8vw,24px);margin:0 0 12px;color:var(--gold)}
+p,li{font-size:clamp(15px,1.45vw,20px);line-height:1.48;color:#403749}
+.lead{font-size:clamp(19px,2vw,27px);color:var(--muted);max-width:790px}
+.gold{color:var(--gold)}.muted{color:var(--muted)}.small{font-size:13px;color:var(--muted)}
+.title-slide{justify-content:center}.title-slide h1{max-width:900px}.subtitle{font-size:clamp(20px,2.2vw,29px);color:var(--muted);max-width:700px}
+.speakers{margin-top:38px;display:flex;gap:12px;flex-wrap:wrap}.speaker{border:1px solid var(--line);padding:10px 15px;border-radius:99px;color:var(--cream);font-size:14px}
+.title-art{position:absolute;right:8%;top:16%;width:min(34vw,440px);aspect-ratio:1;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:10px 0}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,#ffffff,#fff2e5);border:1px solid #efddca;border-radius:22px;padding:clamp(16px,2vw,25px);box-shadow:0 12px 30px #65432a0d;min-width:0}
+.card p{margin:7px 0 0}.number{font-size:clamp(30px,3vw,42px);font-weight:750;color:var(--gold);letter-spacing:-.04em}
+.formula{font-family:Georgia,serif;color:var(--gold);font-size:clamp(25px,3vw,39px);text-align:center;padding:17px 10px;background:#fff0df;border:1px solid #f0d5bb;border-radius:14px;margin:12px 0}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;flex:1}
+.visual{background:linear-gradient(145deg,#fff1e2,#f0f5ed);border:1px solid #e8ddcf;border-radius:22px;padding:18px;display:flex;align-items:center;justify-content:center;min-height:250px}
+.visual svg{width:100%;height:auto;max-height:390px}
+ul{padding-left:22px;margin:10px 0}li{margin:8px 0}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:clamp(13px,1.2vw,17px)}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--gold);font-weight:700}td{color:#403749}
+.callout{border-left:3px solid var(--gold);padding:10px 16px;background:#fff0df;color:var(--muted);margin-top:14px;font-size:15px;line-height:1.45}
+.footer{position:absolute;bottom:25px;left:7vw;right:7vw;display:flex;justify-content:space-between;align-items:center;color:#887d88;font-size:12px;pointer-events:none}
+.controls{position:fixed;z-index:10;bottom:18px;right:5vw;display:flex;align-items:center;gap:9px}
+button{background:#30263d;border:1px solid #30263d;color:#fff8ee;border-radius:50px;padding:10px 16px;font-size:14px;cursor:pointer}
+button:hover{background:#e47745;border-color:#e47745}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.counter{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;min-width:52px;text-align:center}
+.progress{position:fixed;bottom:0;left:0;height:4px;background:var(--gold);width:0;z-index:11;transition:width .25s}
+.presenter{position:absolute;top:22px;right:7vw;color:#9ba99a;font-size:12px;letter-spacing:.04em}
+.tag{display:inline-block;color:var(--gold);border:1px solid #e8b89a;border-radius:50px;padding:6px 10px;font-size:12px;margin:4px}
+.source-list li{font-size:14px;overflow-wrap:anywhere;margin:9px 0}.source-list a{color:var(--gold)}
+.mathline{font-family:Georgia,serif;font-size:clamp(18px,2vw,25px);color:var(--gold)}
+.center{text-align:center}.end{justify-content:center;align-items:center;text-align:center}
+.end h2{max-width:850px}.end p{max-width:700px}
+@media(max-width:760px){.slide{padding:55px 6vw 90px}.grid,.grid.three,.two{grid-template-columns:1fr}.title-art{position:relative;right:auto;top:auto;width:190px;margin:15px auto}.title-slide{justify-content:flex-start}.visual{min-height:190px}.presenter{top:15px;right:6vw}.footer{left:6vw;right:6vw}.controls{right:4vw;bottom:12px}.card{padding:15px}h1{font-size:43px}}
+@media print{body{overflow:visible;background:#101714}.deck{height:auto}.slide{display:flex!important;position:relative;height:100vh;page-break-after:always}.controls,.progress{display:none}}
+
+/* Дополнительное оформление: светлая палитра, мягкие тени и яркие акценты */
+.slide{background:transparent}
+.slide:after{border-color:#e4774512}
+.title-slide h1{color:#30263d}
+.title-slide .gold{color:#e47745}
+.kicker{color:#d96536}
+h3{color:#b95732}
+.number{color:#d96536}
+.formula,.mathline{color:#b95732}
+.speaker{background:#fff;border-color:#ead9c8;color:#493d50;box-shadow:0 4px 12px #60452a0a}
+.tag{background:#fff;color:#b95732}
+.visual svg text{font-family:Arial,sans-serif}
+button:disabled{opacity:.35;cursor:not-allowed}
+.card{transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 32px #65432a14}
+
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+<section class="slide active title-slide">
+ <div class="kicker">Исследовательская работа · математика</div>
+ <h1>Золотое<br><span class="gold">сечение</span></h1>
+ <div class="subtitle">В природе, искусстве и архитектуре</div>
+ <p class="lead">Пропорции, последовательность Фибоначчи и гармония форм</p>
+ <div class="speakers"><span class="speaker">Алымбекова Бегимай</span><span class="speaker">Абдывалиева Асема</span><span class="speaker">Бакытова Бермет</span></div>
+ <svg class="title-art" viewBox="0 0 420 420" aria-label="Золотая спираль">
+  <rect x="18" y="18" width="384" height="384" rx="10" fill="none" stroke="#e8bd67" opacity=".18"/>
+  <path d="M402 18H18V402H255V165H402V18" fill="none" stroke="#e8bd67" stroke-width="1.5" opacity=".35"/>
+  <path d="M18 165H255V402 M165 18V255H402 M255 165H402V18 M255 165V402" fill="none" stroke="#e8bd67" opacity=".25"/>
+  <path d="M18 165 C18 84 84 18 165 18 C295 18 402 123 402 255 C402 337 337 402 255 402 C123 402 18 297 18 165" fill="none" stroke="#e8bd67" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="210" cy="210" r="4" fill="#e8bd67"/>
+ </svg>
+ <div class="footer"><span>Золотое сечение</span><span>01 / 14</span></div>
+</section>
+
+<section class="slide">
+ <div class="presenter">Спикер: Бегимай · ~45 сек</div><div class="kicker">01 · Введение</div><h2>Почему эта тема важна?</h2>
+ <p class="lead">Математика встречается не только в задачах из учебника. Она помогает понять, почему некоторые формы в природе и вокруг нас устроены именно так.</p>
+ <div class="grid three">
+  <div class="card"><div class="number">01</div><h3>Природа</h3><p>Спирали в цветках, расположение листьев и семян помогают исследовать закономерности роста.</p></div>
+  <div class="card"><div class="number">02</div><h3>Искусство</h3><p>Пропорции и композиционные сетки помогают художникам и дизайнерам организовывать пространство.</p></div>
+  <div class="card"><div class="number">03</div><h3>Архитектура</h3><p>Соотношения размеров влияют на ритм, масштаб и визуальное восприятие зданий.</p></div>
+ </div>
+ <div class="callout">Наша цель — простыми словами разобраться, что такое золотое сечение, найти его примеры и отделить реальные факты от красивых легенд.</div>
+ <div class="footer"><span>Введение</span><span>02 / 14</span></div>
+</section>
+
+<section class="slide">
+ <div class="presenter">Спикер: Бегимай · ~50 сек</div><div class="kicker">02 · Теоретическая часть</div><h2>Что такое золотое сечение?</h2>
+ <div class="two">
+  <div><p>Представим обычную линию. Мы делим её на две части: одну побольше, другую поменьше. Золотое сечение получается тогда, когда вся линия относится к большой части так же, как большая часть относится к маленькой.</p>
+   <div class="formula">(a + b) / a = a / b = φ</div>
+   <p>Это число обычно обозначают греческой буквой φ — «фи». После запятой у него бесконечно много цифр, поэтому обычно используют приближение 1,618.</p>
+   <div class="mathline">φ = (1 + √5) / 2 ≈ 1,618</div>
+  </div>
+  <div class="visual"><svg viewBox="0 0 520 260" role="img" aria-label="Деление отрезка в золотом отношении">
+   <rect x="35" y="75" width="450" height="65" rx="4" fill="#d5a94f"/>
+   <rect x="35" y="75" width="278" height="65" rx="4" fill="#8ca98a"/>
+   <line x1="313" y1="57" x2="313" y2="157" stroke="#f4efdf" stroke-width="2"/>
+   <text x="174" y="115" text-anchor="middle" font-size="22" fill="#101714" font-weight="bold">a</text>
+   <text x="397" y="115" text-anchor="middle" font-size="22" fill="#101714" font-weight="bold">b</text>
+   <text x="174" y="180" text-anchor="middle" fill="#f4efdf" font-size="16">Большая часть</text>
+   <text x="397" y="180" text-anchor="middle" fill="#f4efdf" font-size="16">Меньшая</text>
+   <text x="260" y="225" text-anchor="middle" fill="#e8bd67" font-size="18">Весь отрезок = a + b</text>
+  </svg></div>
+ </div>
+ <div class="footer"><span>Определение</span><span>03 / 14</span></div>
+</section>
+
+<section class="slide">
+ <div class="presenter">Спикер: Бегимай · ~50 сек</div><div class="kicker">03 · Математика</div><h2>Как получить число φ?</h2>
+ <p>Посмотрим, откуда берётся это число. Если разделить целое на большую часть, получится то же отношение, что и у большой части к маленькой:</p>
+ <div class="formula">φ = 1 + 1 / φ</div>
+ <p>Если немного преобразовать эту запись, получим простое квадратное уравнение:</p>
+ <div class="formula">φ² − φ − 1 = 0</div>
+ <div class="grid">
+  <div class="card"><h3>Решение уравнения</h3><p class="mathline">D = (−1)² − 4·1·(−1) = 5</p><p class="mathline">φ = (1 + √5) / 2 ≈ 1,618</p></div>
+  <div class="card"><h3>Обратное значение</h3><p class="mathline">1 / φ = φ − 1 ≈ 0,618</p><p>То есть большая часть — примерно 61,8% всей длины, а маленькая — примерно 38,2%.</p></div>
+ </div>
+ <div class="footer"><span>Вывод формулы</span><span>04 / 14</span></div>
+</section>
+
+<section class="slide">
+ <div class="presenter">Спикер: Асема · ~55 сек</div><div class="kicker">04 · Теоретическая часть</div><h2>Последовательность Фибоначчи</h2>
+ <p class="lead">В этой последовательности каждое новое число получается очень просто: складываем два числа перед ним.</p>
+ <div class="formula">Fₙ = Fₙ₋₁ + Fₙ₋₂</div>
+ <div class="card">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+   <span class="tag">0</span><span class="tag">1</span><span class="tag">1</span><span class="tag">2</span><span class="tag">3</span><span class="tag">5</span><span class="tag">8</span><span class="tag">13</span><span class="tag">21</span><span class="tag">34</span><span class="tag">55</span><span class="tag">89</span>
+  </div>
+  <p class="center muted">0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89…</p>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>Пример вычисления</h3><p>8 + 13 = 21</p><p>13 + 21 = 34</p></div>
+  <div class="card"><h3>Связь с φ</h3><p>Если делить число на предыдущее, ответы постепенно становятся всё ближе к 1,618.</p><p class="mathline">Fₙ₊₁ / Fₙ → φ</p></div>
+ </div>
+ <div class="footer"><span>Последовательность Фибоначчи</span><span>05 / 14</span></div>
+</section>
+
+<section class="slide">
+ <div class="presenter">Спикер: Асема · ~55 сек</div><div class="kicker">05 · Практическая часть</div><h2>Проверим связь чисел</h2>
+ <p>Проверим это на примерах: будем делить каждое следующее число на предыдущее. Увидим, что результат всё ближе к 1,618.</p>
+ <table><thead><tr><th>Пара чисел</th><th>Деление</th><th>Результат</th></tr></thead><tbody>
+ <tr><td>2 и 3</td><td>3 ÷ 2</td><td>1,500</td></tr><tr><td>3 и 5</td><td>5 ÷ 3</td><td>1,667</td></tr><tr><td>5 и 8</td><td>8 ÷ 5</td><td>1,600</td></tr><tr><td>8 и 13</td><td>13 ÷ 8</td><td>1,625</td></tr><tr><td>13 и 21</td><td>21 ÷ 13</td><td>1,615</td></tr><tr><td>34 и 55</td><td>55 ÷ 34</td><td>1,618</td></tr></tbody></table>
+ <div class="callout"><b>Наблюдение:</b> по мере роста чисел отношение соседних членов всё ближе к 1,618. Это математическая связь, а не случайное совпадение.</div>
+ <div class="footer"><span>Расчёты</span><span>06 / 14</span></div>
+</section>
+
+<section class="slide">
+ <div class="presenter">Спикер: Асема · ~55 сек</div><div class="kicker">06 · Природа</div><h2>Золотое сечение в природе</h2>
+ <div class="two">
+  <div><p>Посмотрите на серединку подсолнуха: семечки лежат не рядами по прямой, а закручиваются в спирали. Это один из самых интересных примеров такой закономерности в природе.</p>
+   <ul><li>Семена образуют спирали, направленные в разные стороны.</li><li>Число таких спиралей часто соответствует соседним числам Фибоначчи: например, 34 и 55.</li><li>Угол между соседними зачатками часто близок к 137,5° — золотому углу.</li></ul>
+   <div class="callout">Подобная организация помогает эффективно размещать новые элементы и уменьшать взаимное перекрытие при росте.</div>
+  </div>
+  <div class="visual"><svg viewBox="0 0 420 390" aria-label="Схема спирального расположения семян">
+   <circle cx="210" cy="195" r="164" fill="#263c2c" stroke="#8ca98a" stroke-width="2"/>
+   <g id="seeds"></g>
+   <circle cx="210" cy="195" r="8" fill="#e8bd67"/>
+   <text x="210" y="382" text-anchor="middle" fill="#b8c0b5" font-size="13">Схематическая модель, не фотография</text>
+  </svg></div>
+ </div>
+ <div class="footer"><span>Расположение листьев и семян</span><span>07 / 14</span></div>
+</section>
+
+<section class="slide">
+ <div class="presenter">Спикер: Асема · ~45 сек</div><div class="kicker">07 · Природа и геометрия</div><h2>Золотой угол и спираль</h2>
+ <div class="two">
+  <div><p>В круге 360 градусов. Особый угол, который связан с золотым сечением, равен примерно:</p>
+   <div class="formula">360° / φ² ≈ 137,5°</div>
+   <p>Если каждое новое семечко появляется с таким поворотом, точки распределяются по кругу довольно равномерно. На рисунке показана упрощённая модель этого процесса.</p>
+   <p class="small">Важно: природные формы разнообразны. Не каждая раковина, галактика или цветок является точной золотой спиралью.</p>
+  </div>
+  <div class="visual"><svg viewBox="0 0 400 360" aria-label="Золотая спираль"><path id="spiralPath" fill="none" stroke="#e8bd67" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="180" r="3" fill="#f4efdf"/></svg></div>
+ </div>
+ <div class="footer"><span>Золотой угол</span><span>08 / 14</span></div>
+</section>
+
+<section class="slide">
+ <div class="presenter">Спикер: Бермет · ~55 сек</div><div class="kicker">08 · Искусство</div><h2>Пропорции в искусстве и дизайне</h2>
+ <div class="two">
+  <div><p>В искусстве и дизайне золотое сечение можно использовать как подсказку: например, чтобы подобрать ширину и высоту плаката или решить, где лучше разместить главный объект.</p>
+   <ul><li>В графическом дизайне — при создании сеток и макетов.</li><li>В фотографии — как один из вариантов композиционного деления кадра.</li><li>В живописи — для анализа пропорций и расположения элементов.</li></ul>
+   <div class="callout">Но это не волшебное правило красоты. Художники часто выбирают совсем другие пропорции — и это тоже может выглядеть прекрасно.</div>
+  </div>
+  <div class="visual"><svg viewBox="0 0 440 330" aria-label="Композиционная сетка золотого прямоугольника">
+   <rect x="30" y="35" width="380" height="240" fill="#8ca98a" opacity=".15" stroke="#e8bd67" stroke-width="3"/>
+   <line x1="265" y1="35" x2="265" y2="275" stroke="#e8bd67" stroke-width="2" stroke-dasharray="6 5"/>
+   <line x1="30" y1="183" x2="410" y2="183" stroke="#e8bd67" stroke-width="2" stroke-dasharray="6 5"/>
+   <circle cx="265" cy="183" r="43" fill="#e8bd67" opacity=".7"/>
+   <path d="M265 140 Q308 140 308 183 Q308 226 265 226 Q222 226 222 183 Q222 161 244 161" fill="none" stroke="#f4efdf" stroke-width="2"/>
+   <text x="220" y="305" fill="#b8c0b5" text-anchor="middle" font-size="14">Условный макет</text>
+  </svg></div>
+ </div>
+ <div class="footer"><span>Композиция</span><span>09 / 14</span></div>
+</section>
+
+<section class="slide">
+ <div class="presenter">Спикер: Бермет · ~55 сек</div><div class="kicker">09 · Архитектура</div><h2>Золотое сечение в архитектуре</h2>
+ <div class="two">
+  <div><p>При проектировании зданий важно, как соотносятся их части: высота, ширина, окна, колонны. Золотое сечение — один из вариантов пропорций, который иногда используют для такого анализа.</p>
+   <ul><li>Соотношение ширины и высоты фасада.</li><li>Размеры окон, дверей и отдельных частей здания.</li><li>Ритм элементов и соотношение частей целого.</li></ul>
+   <div class="callout">Интересный факт: часто говорят, что Парфенон построен по золотому сечению. Но это утверждение нельзя считать доказанным: если просто нарисовать спираль поверх фотографии, это ещё не означает, что здание специально так проектировали.</div>
+  </div>
+  <div class="visual"><svg viewBox="0 0 420 340" aria-label="Схема фасада здания с пропорциональными делениями">
+   <path d="M65 125L210 45L355 125Z" fill="#d1a85e" opacity=".8"/>
+   <rect x="78" y="125" width="264" height="160" fill="#8ca98a" opacity=".35" stroke="#e8bd67" stroke-width="2"/>
+   <g stroke="#e8bd67" stroke-width="7"><path d="M105 145V275M155 145V275M205 145V275M255 145V275M305 145V275"/></g>
+   <path d="M55 290H365" stroke="#f4efdf" stroke-width="3"/>
+   <text x="210" y="322" fill="#b8c0b5" text-anchor="middle" font-size="13">Условная архитектурная схема</text>
+  </svg></div>
+ </div>
+ <div class="footer"><span>Архитектура</span><span>10 / 14</span></div>
+</section>
+
+<section class="slide">
+ <div class="presenter">Спикер: Бермет · ~55 сек</div><div class="kicker">10 · Практическая часть</div><h2>Практический пример: прямоугольник</h2>
+ <p>Представим, что мы делаем плакат шириной 30 сантиметров. Какой должна быть его высота, чтобы стороны были в золотом отношении?</p>
+ <div class="grid">
+  <div class="card"><h3>Расчёт высоты</h3><p class="mathline">30 ÷ 1,618 ≈ 18,54 см</p><p>Получаем прямоугольник 30 × 18,54 см.</p></div>
+  <div class="card"><h3>Проверка</h3><p class="mathline">30 ÷ 18,54 ≈ 1,618</p><p>Отношение сторон практически совпадает с φ.</p></div>
+ </div>
+ <div class="visual" style="min-height:180px"><svg viewBox="0 0 600 220" aria-label="Прямоугольник с отношением сторон 1.618">
+  <rect x="65" y="25" width="470" height="145" fill="#8ca98a" opacity=".35" stroke="#e8bd67" stroke-width="3"/>
+  <text x="300" y="105" fill="#f4efdf" font-size="23" text-anchor="middle">30 см</text>
+  <text x="555" y="105" fill="#e8bd67" font-size="18">18,54 см</text>
+  <text x="300" y="202" fill="#b8c0b5" font-size="15" text-anchor="middle">Пропорция сторон ≈ 1,618 : 1</text>
+ </svg></div>
+ <div class="footer"><span>Расчёт пропорций</span><span>11 / 14</span></div>
+</section>
+
+<section class="slide">
+ <div class="presenter">Спикер: Бермет · ~50 сек</div><div class="kicker">11 · Практическая часть</div><h2>Практический пример: угол</h2>
+ <p>Теперь посчитаем золотой угол и сравним его с другими знакомыми углами.</p>
+ <div class="formula">α = 360° / φ² ≈ 137,5°</div>
+ <div class="grid three">
+  <div class="card"><h3>Половина круга</h3><div class="number">180°</div><p>Слишком большой поворот для плотного чередования.</p></div>
+  <div class="card"><h3>Треть круга</h3><div class="number">120°</div><p>Поворот повторяется через три шага.</p></div>
+  <div class="card"><h3>Золотой угол</h3><div class="number">137,5°</div><p>Не является простой рациональной долей полного круга.</p></div>
+ </div>
+ <p class="small">В растениях угол может немного отличаться; 137,5° — теоретическое значение золотого угла.</p>
+ <div class="footer"><span>Расчёт угла</span><span>12 / 14</span></div>
+</section>
+
+<section class="slide">
+ <div class="presenter">Все спикеры · ~50 сек</div><div class="kicker">12 · Результаты исследования</div><h2>Что удалось выяснить?</h2>
+ <div class="grid">
+  <div class="card"><div class="number">1,618</div><h3>Математическая константа</h3><p>Золотое сечение точно определяется уравнением φ² − φ − 1 = 0.</p></div>
+  <div class="card"><div class="number">137,5°</div><h3>Золотой угол</h3><p>Он связан с пропорцией φ и встречается в моделях спирального роста растений.</p></div>
+  <div class="card"><div class="number">34 и 55</div><h3>Числа Фибоначчи</h3><p>Такие пары часто описывают спиральные ряды семян подсолнечника.</p></div>
+  <div class="card"><div class="number">Не закон</div><h3>Гармония — не формула</h3><p>Золотое сечение полезно для анализа и проектирования, но не гарантирует красоту и не объясняет все природные формы.</p></div>
+ </div>
+ <div class="footer"><span>Результаты</span><span>13 / 14</span></div>
+</section>
+
+<section class="slide">
+ <div class="presenter">Все спикеры · ~55 сек</div><div class="kicker">13 · Заключение и источники</div><h2>Наши выводы</h2>
+ <p class="lead">Мы увидели, что золотое сечение — это не просто красивое название. За ним стоит конкретная математическая формула, а с её помощью можно изучать формы вокруг нас.</p>
+ <ul><li>Последовательность Фибоначчи и число φ связаны через предел отношений соседних членов.</li><li>В природе эта связь особенно наглядна в филлотаксисе — расположении листьев и семян.</li><li>В искусстве и архитектуре золотое сечение может служить ориентиром, но не универсальным правилом гармонии.</li><li>И самое главное: математика помогает не просто удивляться красивым примерам, а проверять, правда ли они связаны с золотым сечением.</li></ul>
+ <h3 style="margin-top:18px">Использованная литература</h3>
+ <ol class="source-list">
+  <li>Beck, F. et al. “On the mystery of the golden angle in phyllotaxis.” <i>Plant, Cell & Environment</i>, 2004. <a href="https://doi.org/10.1111/j.1365-3040.2004.01185.x" target="_blank">doi.org/10.1111/j.1365-3040.2004.01185.x</a></li>
+  <li>Foutakis, P. “Did the Greeks Build According to the Golden Ratio?” <i>Cambridge Archaeological Journal</i>, 2014. <a href="https://doi.org/10.1017/S0959774314000201" target="_blank">doi.org/10.1017/S0959774314000201</a></li>
+  <li>“The Golden Ratio in Nature: A Tour across Length Scales.” <i>Symmetry</i>, 2022. <a href="https://www.mdpi.com/2073-8994/14/10/2059" target="_blank">mdpi.com/2073-8994/14/10/2059</a></li>
+  <li>“Myths of maths: The golden ratio.” <i>Plus Magazine</i>. <a href="https://plus.maths.org/myths-maths-golden-ratio" target="_blank">plus.maths.org</a></li>
+ </ol>
+ <div class="footer"><span>Заключение</span><span>14 / 14</span></div>
+</section>
+</div>
+<div class="controls"><button id="prev" aria-label="Предыдущий слайд">← Назад</button><span class="counter" id="counter">1 / 14</span><button id="next" aria-label="Следующий слайд">Далее →</button><button id="full" title="Полноэкранный режим">⛶</button></div>
+<div class="progress" id="progress"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('counter').textContent=(current+1)+' / '+slides.length;document.getElementById('progress').style.width=((current+1)/slides.length*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1;}
+document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current+1);
+document.getElementById('full').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});
+show(0);
+// Golden-angle sunflower seed pattern
+const seedGroup=document.getElementById('seeds');const NS='http://www.w3.org/2000/svg';
+for(let i=0;i<420;i++){const r=7.2*Math.sqrt(i),a=i*137.507*Math.PI/180;const c=document.createElementNS(NS,'circle');c.setAttribute('cx',210+r*Math.cos(a));c.setAttribute('cy',195+r*Math.sin(a));c.setAttribute('r',Math.max(1.5,3.2-r*.008));c.setAttribute('fill',i%7===0?'#e8bd67':'#9b7540');c.setAttribute('opacity','.92');seedGroup.appendChild(c)}
+// Logarithmic-like illustrative spiral curve
+const path=document.getElementById('spiralPath');let d='';for(let i=0;i<=520;i++){const t=i/520*Math.PI*5.3;const r=4*Math.exp(.19*t);const x=200+r*Math.cos(t),y=180+r*Math.sin(t);d+=(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)+' '}path.setAttribute('d',d);
+</script>
+</body>
+</html>
